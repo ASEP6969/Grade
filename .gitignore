@@ -1,0 +1,6 @@
+__pycache__/
+*.pyc
+logs/
+alesh/archive_store/
+alessio/archive_store/
+*.log

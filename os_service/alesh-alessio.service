@@ -1,0 +1,30 @@
+# os_service/alesh-alessio.service
+#
+# Cara pasang (Linux, systemd):
+#   1. Sesuaikan WorkingDirectory dan ExecStart di bawah dengan lokasi project ini
+#   2. sudo cp alesh-alessio.service /etc/systemd/system/
+#   3. sudo systemctl daemon-reload
+#   4. sudo systemctl enable alesh-alessio      # nyala otomatis tiap boot
+#   5. sudo systemctl start alesh-alessio       # jalankan sekarang
+#
+# Cek status / log:
+#   sudo systemctl status alesh-alessio
+#   journalctl -u alesh-alessio -f
+#
+# Berhenti:
+#   sudo systemctl stop alesh-alessio
+
+[Unit]
+Description=ALESH & ALESSIO autonomous plugin launcher
+After=network.target
+
+[Service]
+Type=simple
+WorkingDirectory=/PATH/KE/ai_plugins
+ExecStart=/usr/bin/python3 /PATH/KE/ai_plugins/launcher.py
+Restart=always
+RestartSec=10
+User=YOUR_USERNAME
+
+[Install]
+WantedBy=multi-user.target

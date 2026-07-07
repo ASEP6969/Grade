@@ -1,0 +1,4 @@
+# Daftar hash SHA-256 malware yang diblokir (signature-based).
+# Ini CONTOH KOSONG. Isi dengan feed hash sungguhan dari sumber terpercaya
+# seperti MalwareBazaar (https://bazaar.abuse.ch) atau VirusTotal API.
+# Format: satu hash per baris.

@@ -1,0 +1,18 @@
+# config.yaml
+# Konfigurasi terpusat. Sekali diisi, ALESH & ALESSIO jalan otomatis
+# tanpa perlu argumen/command manual lagi.
+
+alesh:
+  watch:
+    - "/path/ke/folder/penting"      # ganti sesuai kebutuhan, bisa lebih dari satu
+  resource_check_interval_seconds: 15
+  ransomware_window_seconds: 10
+  ransomware_threshold: 30
+
+alessio:
+  watch:
+    - "/path/ke/folder/dokumen"      # ganti sesuai kebutuhan, bisa lebih dari satu
+  interval_hours: 6
+
+# Berapa detik tunggu sebelum restart otomatis kalau plugin crash tak terduga
+autorestart_backoff_seconds: 10

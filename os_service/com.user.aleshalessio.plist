@@ -1,0 +1,43 @@
+<!--
+os_service/com.user.aleshalessio.plist
+
+Cara pasang (macOS, launchd):
+  1. Sesuaikan PATH_KE di bawah dengan lokasi project ini
+  2. cp com.user.aleshalessio.plist ~/Library/LaunchAgents/
+  3. launchctl load ~/Library/LaunchAgents/com.user.aleshalessio.plist
+
+Cek status:
+  launchctl list | grep aleshalessio
+
+Berhenti / lepas:
+  launchctl unload ~/Library/LaunchAgents/com.user.aleshalessio.plist
+-->
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN"
+  "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>Label</key>
+    <string>com.user.aleshalessio</string>
+
+    <key>ProgramArguments</key>
+    <array>
+        <string>/usr/bin/python3</string>
+        <string>PATH_KE/ai_plugins/launcher.py</string>
+    </array>
+
+    <key>WorkingDirectory</key>
+    <string>PATH_KE/ai_plugins</string>
+
+    <key>RunAtLoad</key>
+    <true/>
+
+    <key>KeepAlive</key>
+    <true/>
+
+    <key>StandardOutPath</key>
+    <string>PATH_KE/ai_plugins/logs/launchd_stdout.log</string>
+    <key>StandardErrorPath</key>
+    <string>PATH_KE/ai_plugins/logs/launchd_stderr.log</string>
+</dict>
+</plist>
