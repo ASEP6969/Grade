@@ -1,0 +1,63 @@
+name: CI
+
+# Jalan otomatis tiap ada push atau pull request ke branch main,
+# supaya kalau ada kode yang error/syntax salah, ketahuan sebelum masuk main.
+on:
+  push:
+    branches: ["main"]
+  pull_request:
+    branches: ["main"]
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ["3.10", "3.11", "3.12"]
+
+    steps:
+      - name: Checkout kode
+        uses: actions/checkout@v4
+
+      - name: Setup Python ${{ matrix.python-version }}
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+          pip install flake8
+
+      - name: Cek syntax semua file Python (py_compile)
+        run: |
+          python -m py_compile $(find . -name "*.py" -not -path "./.git/*")
+
+      - name: Lint dasar dengan flake8 (hanya error fatal, bukan gaya penulisan)
+        run: |
+          # E9/F63/F7/F82 = syntax error, undefined name, dsb (yang benar-benar bug)
+          # exit-zero supaya warning gaya penulisan tidak menggagalkan CI
+          flake8 . --count --select=E9,F63,F7,F82 --show-source --statistics
+          flake8 . --count --exit-zero --max-line-length=120 --statistics
+
+      - name: Cek semua modul bisa di-import (tanpa menjalankan service beneran)
+        run: |
+          python -c "
+          import sys
+          sys.path.insert(0, '.')
+          from common import logger, plugin_base, config
+          from alesh import malware_scanner, behavior_monitor, resource_guard
+          from alessio import watcher, archiver, search
+          print('Semua modul berhasil di-import tanpa error.')
+          "
+
+      - name: Validasi config.yaml bisa diparse
+        run: |
+          python -c "
+          import yaml
+          with open('config.yaml') as f:
+              cfg = yaml.safe_load(f)
+          assert 'alesh' in cfg and 'alessio' in cfg, 'Struktur config.yaml tidak sesuai'
+          print('config.yaml valid.')
+          "
